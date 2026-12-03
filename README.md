@@ -2,7 +2,7 @@
 
 Simulation code, workload inputs and result files for the paper
 "ASCSF: A Bounded-Disclosure Autonomous Collaborative Scheduling Framework for Sustainable Geo-Distributed Cloud Computing"
-(Malathi Selvaraj, Dhiyaneswaran Jaganathan, A, G; Sri Krishna College of Engineering and Technology).
+(Malathi Selvaraj, Barakkath Nisha Usman, Dhiyaneswaran Jaganathan, Yasir Abdullah Rabi; Sri Krishna College of Engineering and Technology and Dr Mahalingam College of Engineering and Technology).
 
 ## Requirements
 Java 17, Maven, CloudSim Plus 7.3.0 (see `pom.xml`), Python 3.10+ with pandas for the data scripts.
@@ -21,5 +21,11 @@ Set `RUN_MODE` and `REVIEW_SET` in `MainSimulation.java`
 - **Azure Public Dataset V2** (Microsoft, CC-BY): https://github.com/Azure/AzurePublicDataset. `build_trace_workload.py` documents how the workload file was derived; the shipped `trace_workload.csv` is the file used in the paper.
 - **Electricity Maps** carbon intensity and renewable share (2025; SE, DE, PL; hourly, flow-traced, lifecycle): licensed data, not redistributed here. Obtain your own API access, run `scripts/fetch_grid.py` (API key read from an environment variable, never stored in the repository) to create `carbon.csv` and `renewable.csv`, then `python scripts/build_trace_days.py carbon.csv renewable.csv trace_data/trace_days.csv`.
 
+## What is and is not reproducible without extra access
+- The per-trial result files for every table in the paper (including the trace-driven study, 900 runs, and the threshold sweep, 630 runs) are in `results/`.
+- The Azure-derived workload (`trace_data/trace_workload.csv`) is included, so the Azure side of the trace study runs as shipped.
+- The hourly grid file (`trace_data/trace_days.csv`) is derived from licensed Electricity Maps data and is not in the repository. Re-running the TRACE and TRACESWEEP sets requires generating it with your own Electricity Maps access (see Data above).
+- The synthetic-profile studies use `src/main/resources/carbon.csv` and `renewable.csv`, which are included.
+
 ## Citation
-See the paper. Licence: MIT (see the LICENSE file).
+See the paper. Licence: MIT (see LICENSE).
