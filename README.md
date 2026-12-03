@@ -10,7 +10,8 @@ Java 17, Maven, CloudSim Plus 7.3.0 (see `pom.xml`), Python 3.10+ with pandas fo
 ## Layout
 - `src/main/java/sim/...`  simulator, ASCSF modules, baselines (RR, Min-Min, EAS, CASPER, C-NSGA-II, GREEDY-BLIND, GREEDY-CAP)
 - `trace_data/trace_workload.csv`  Azure-derived workload (trial, idx, length_mi, ds), 30 trials x 2,000 tasks
-- `results/`  all result CSVs used in the paper (`review_*_paired.csv`, `simulation_results.csv`)
+- `results/`  per-trial result CSVs behind every table: `simulation_results.csv` (main centralized run), `decentralized_final_paired.csv` and `dsoffload_final_paired.csv` (main comparison, hosting-threshold and deadline-guard studies), `nocollab_paired.csv` (ablation), `scalability_final_paired.csv` and `scalability_tau_paired.csv` (3, 5 and 10 providers), `robustness.csv`, and `review_*_paired.csv` (validation studies: held-out, paired centralized rerun, fixed candidate sets, message loss, trace-driven study and its threshold sweep)
+- `results/statistics/`  the paired-test, Holm and bootstrap summaries computed from those files
 - `scripts/`  `build_trace_workload.py`, `build_trace_days.py`, `fetch_grid.py`
 
 ## Run
