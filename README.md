@@ -22,4 +22,4 @@ Set `RUN_MODE` and `REVIEW_SET` in `MainSimulation.java`
 - **Electricity Maps** carbon intensity and renewable share (2025; SE, DE, PL; hourly, flow-traced, lifecycle): licensed data, not redistributed here. Obtain your own API access, run `scripts/fetch_grid.py` (API key read from an environment variable, never stored in the repository) to create `carbon.csv` and `renewable.csv`, then `python scripts/build_trace_days.py carbon.csv renewable.csv trace_data/trace_days.csv`.
 
 ## Citation
-See the paper. Licence: MIT (see LICENSE) before publishing.
+See the paper. Licence: MIT (see the LICENSE file).
